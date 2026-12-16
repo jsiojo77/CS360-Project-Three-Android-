@@ -1,21 +1,107 @@
-# CS360-Project-Three-
-StockPilot is a straightforward inventory tool for small warehouse teams who need to see what's in stock and where it's stored. I recommend starting with a controlled pilot at a workplace. Right now, each account and its inventory live on a single device, so every pilot user should have their own dedicated work device. 
-**Requirements, goals, and user needs**
-StockPilot is a simple inventory app for small warehouse teams who need to know what is on hand and where to find it. It lets a user create a private on-device account, log in, and manage a list of parts. They can search by name, SKU, or location, adjust quantities, and edit or remove records. An optional text alert can fire when an item hits zero stock. The goal was a fast, uncluttered tool that replaces the "spreadsheet shuffle." It was designed for associates who count and move stock, supervisors who check availability, and administrators who handle training and setup.
-**Screens, features, and user-centered design**
-The app needed four main pieces:
+# StockPilot
 
-A login and account creation screen
-A searchable inventory grid
-An item form for adding and editing records
-A zero-stock alert
+StockPilot is a simple Android inventory app for small warehouse teams who need to see what is in stock and where it is stored.
 
-I kept users in mind by leading with their daily task and building only what that task required. The grid shows what is on hand at a glance. Search by name, SKU, or location gets a worker to an item quickly. The alert is optional, and inventory stays fully usable if SMS permission is declined. The design worked because each screen has one clear job, and the app never blocks the core workflow.
-**Coding approach**
-I built the app in small steps and confirmed each one worked before starting the next. Login and account creation came first, then the parts database, the grid, the add and delete buttons, and finally the SMS alerts. Because the essentials came first, the riskiest feature had a stable base under it. In future projects I can reuse this by planning in layers, building the core function first, and leaving extras for the end.
-**Testing**
-I ran the app on the Android emulator (Android 15, API 35) after every step. Testing continuously meant that when something broke, I knew it was in the part I had just added, so I could find it quickly instead of digging through the whole app. It matters because small problems caught early don't become hard-to-trace failures later. It also showed me that the SMS feature behaved differently from the rest of the app because of its permission rules.
-**Innovation to overcome a challenge**
-The biggest challenge was SMS. Google Play restricts direct SMS permissions, and an inventory app isn't a messaging app, so the alert may not qualify for a public release. I handled this by requesting the permission only when a user turns on zero-stock texts, not at first launch, and by making sure a denial leaves everything else working. For a public version, I would replace direct sending with an in-app notification or a user-initiated message composer. I also recommended a controlled workplace pilot to work around the single-device storage limit.
-**Component where I demonstrated my skills**
-I was most successful with the zero-stock alert and its permission handling. It required me to build the feature, make it optional, and design a fallback so the app still works without it. I also researched Google's policy and planned an alternative path for public release. The question ended in "......", so I assumed it asks why and what skills you showed. If your prompt asks about a different component, such as the database or grid, tell me and I'll rewrite this one.
+> **Status:** Prototype. Recommended for a controlled workplace pilot, not yet for public release (see [Known Limitations](#known-limitations)).
+
+## Table of Contents
+
+- [Overview](#overview)
+- [Features](#features)
+- [Design Approach](#design-approach)
+- [Development and Testing](#development-and-testing)
+- [Platform Support](#platform-support)
+- [SMS Permission and Google Play Policy](#sms-permission-and-google-play-policy)
+- [Known Limitations](#known-limitations)
+- [Pilot Recommendation](#pilot-recommendation)
+- [Getting Started](#getting-started)
+- [Author](#author)
+
+## Overview
+
+StockPilot replaces the "spreadsheet shuffle" with a fast, uncluttered tool for tracking parts. It is designed for three groups of users:
+
+- **Associates** who count and move stock
+- **Supervisors** who check availability
+- **Administrators** who handle training and device setup
+
+## Features
+
+- Private on-device account creation and login
+- Inventory grid showing what is on hand at a glance
+- Search by item name, SKU, or location
+- Item form for adding and editing records
+- Quantity adjustment and record removal
+- Optional SMS alert when an item reaches zero stock
+
+The core inventory workflow remains fully usable if SMS permission is declined.
+
+## Design Approach
+
+The interface was built around the daily tasks of warehouse users, and only what those tasks require.
+
+- **One job per screen.** Each of the four main screens (login and account creation, inventory grid, item form, zero-stock alert) has a single clear purpose.
+- **Fast lookup.** Search by name, SKU, or location gets a user to an item quickly.
+- **Non-blocking alerts.** The zero-stock alert is optional and never interrupts the core workflow.
+
+## Development and Testing
+
+The app was built in layers, with each layer verified before the next began:
+
+1. Login and account creation
+2. Parts database
+3. Inventory grid
+4. Add and delete controls
+5. SMS alerts
+
+The riskiest feature, SMS, was built last so it sat on a stable foundation.
+
+After each step, the app was run on the Android emulator (Android 15, API 35). Testing incrementally means a failure can be traced to the most recent change, rather than found late across the whole app.
+
+## Platform Support
+
+| Setting | Value |
+| --- | --- |
+| Minimum supported Android version | Android 8.0 (API 26) |
+| Target Android version | Android 16 (API 36) |
+| Compile SDK | API 37 |
+| Emulator test environment | Android 15 (API 35) |
+
+Google Play requires new apps and updates to target API 36 or higher beginning August 31, 2026. Verify the current [Google Play target API requirements](https://support.google.com/googleplay/android-developer/answer/11926878) before release. Android 17 (API 37) behavior changes and screen layouts should be tested before the target version is raised.
+
+## SMS Permission and Google Play Policy
+
+StockPilot requests only the `SEND_SMS` permission, and only when a user enables zero-stock texts, not at first launch. If the permission is denied, login and all inventory functions remain available.
+
+Google Play restricts direct SMS permissions, generally tying them to default messaging, phone, or assistant roles. Because StockPilot is not a messaging app, its alert may not qualify for a public Play release. Review the current [Google Play SMS permission policy](https://support.google.com/googleplay/android-developer/answer/10208820) before distribution.
+
+**For a public release,** replace direct sending with an in-app notification or a user-initiated message composer, unless Google confirms an eligible exception. A private organizational pilot may use an approved managed distribution channel, subject to the organization's policy review.
+
+## Known Limitations
+
+- **Single-device storage.** Accounts and inventory are stored locally on one device. There is no synchronization between devices.
+- **No export or backup.** There is no cloud sharing or export workflow, so data cannot be recovered if a device is lost.
+- **No administration tools.** Shared records and account administration are not yet implemented.
+
+These limitations should be stated clearly during user onboarding.
+
+## Pilot Recommendation
+
+Launch first as a controlled workplace pilot with one warehouse team and a limited set of everyday items.
+
+- Assign each pilot user a **dedicated work device** until shared records, backup, and administration are designed.
+- Before the pilot, confirm device ownership, how a user hands off a workspace, and how data will be recovered if a device is lost.
+- Run the pilot for about two weeks, collecting feedback at the end of each week.
+- Expand only after the team can reliably add, find, adjust, and remove items.
+
+**Suggested success measures:** task completion, time to locate an item, inventory corrections, zero-stock events, SMS permission acceptance or denial, and app crashes.
+
+## Getting Started
+
+1. Clone this repository.
+2. Open the project in Android Studio.
+3. Sync Gradle, then run the app on an emulator or physical device running Android 8.0 (API 26) or later.
+
+## Author
+
+Seven Siojo
